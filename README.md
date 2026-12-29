@@ -5,8 +5,8 @@
 Dry Gulch is a frontier world at the edge of settled space, in the middle of a mineral rush. Three peoples want the same
 ore, glint. Send your workers for it, build a base, raise an army, and destroy every building the enemy has.
 
-> **Version 0.1.0 is the first public version.** It is early and small: one map, one kind of soldier for each people, and
-> matches against the computer. It is complete from the title screen to the last shot, and feedback is very welcome.
+> **Version 0.2.0 is the latest.** It adds online play against a friend, three more maps, and two more kinds of fighter for
+> each people. It is still early, and feedback is very welcome.
 
 ![A Sunscale army sets out from its base on the mesa](screenshots/enemy-base.png)
 
@@ -16,6 +16,7 @@ This repository only holds the downloads. The game's source code is private.
 - [The three peoples](#the-three-peoples)
 - [What is in it](#what-is-in-it)
 - [How to play](#how-to-play)
+- [Playing online](#playing-online)
 - [Controls](#controls)
 - [Saves and settings](#saves-and-settings)
 - [Feedback](#feedback)
@@ -34,15 +35,15 @@ your PC". Click **More info**, then **Run anyway**.
 only, so if it runs badly on yours, lower the quality under **Settings** and please say so in an [issue](../../issues).
 
 To remove the game, delete its folder, and [the folder with your saves](#saves-and-settings) if you don't want them.
-Windows also keeps the size of the game's window in the registry, under `HKEY_CURRENT_USER\Software\will285\Dry Gulch`.
+Windows also keeps the size of the game's window, and the player number for online play, in the registry, under `HKEY_CURRENT_USER\Software\will285\Dry Gulch`.
 
 ## The three peoples
 
-| | Workers | Soldiers | How they fight |
-|---|---|---|---|
-| **Homesteaders**, human settlers | Prospectors | Deputies, with rifles | They shoot from the longest range but are frail. Keep the enemy at a distance. |
-| **Sunscale**, lizards of the black stone terraces | Scalehands | Sunspears, with javelins | The cheapest soldiers. They outrun Deputies and cost little to replace. |
-| **Moldwarp**, moles of the earth mounds | Diggers | Claw Guards, claw to claw | The toughest and quickest soldiers, but they must reach the enemy to fight. |
+| | Workers | First soldier | Second soldier | Heavy unit |
+|---|---|---|---|---|
+| **Homesteaders**, human settlers | Prospectors | **Deputy:** a rifle with a long reach, but frail | **Dynamiter:** blasts a crowd, and does double damage to buildings | **Iron Mule:** an armoured walker that fires five shots a second |
+| **Sunscale**, lizards of the black stone terraces | Scalehands | **Sunspear:** quick and cheap, with short-range javelins | **Mirrorbearer:** a beam that burns hotter the longer it stays on one target | **Shieldback:** a huge beast whose club hits all around |
+| **Moldwarp**, moles of the earth mounds | Diggers | **Claw Guard:** tough and quick, but must reach its enemy | **Sporecaster:** spores that slow whatever they hit | **Delver:** goes under the ground, where nothing can hit it, and wrecks buildings |
 
 ![A Sunscale base, with its workers at the glint](screenshots/sunscale.png)
 
@@ -50,10 +51,15 @@ Windows also keeps the size of the game's window in the registry, under `HKEY_CU
 
 ## What is in it
 
+- Matches against a friend [online](#playing-online), with a code to meet by.
 - Matches against the computer at three levels, Easy, Normal and Hard, and each side can be any of the
   three peoples. The computer plays by your rules: it gets no free glint and sees only what its own units and buildings see.
-- One map, Twin Mesa, with fog of war and glint sites worth fighting over.
-- Three game speeds, and a pause.
+- Four maps, with fog of war and glint sites worth fighting over:
+  - **Twin Mesa:** each base stands on a mesa with one ramp to hold, and three lanes lead across to the other.
+  - **Alkali Flat:** a small, open salt pan with no high ground, where the fighting starts early.
+  - **Rattlesnake Pass:** each base stands on a plateau behind a ridge with three passes.
+  - **High Lonesome:** one big hill between the bases, with the rich glint on top and four ramps to guard.
+- Three game speeds, and a pause (online the host picks the speed).
 - Three save slots, an autosave, and **Continue** on the title screen.
 - A replay of each of your last 20 finished matches, which you can watch from either side or with the whole map shown.
 - Sound and music that follow the match, each with its own volume, and keys you can change.
@@ -65,11 +71,29 @@ Windows also keeps the size of the game's window in the registry, under `HKEY_CU
 1. Right click a patch of **glint** with your workers selected. They gather it by themselves from then on.
 2. Train more workers at your base. With the base selected, right click glint once and every new worker goes straight to
    it. Each unit needs room to live in, so build housing in time.
-3. Build the soldiers' building and train soldiers. Attack-move (**A**, then click) makes them fight whatever they meet.
+3. Build the soldiers' building and train soldiers. With it finished you can also build the heavy building. Attack-move (**A**, then click) makes them fight whatever they meet.
 4. Glint sites run out. Build another base at a new one before yours does.
 5. Destroy all of the enemy's buildings to win. The computer gives up sooner if it has no way back.
 
 **How to Play** on the title screen has the rest.
+
+## Playing online
+
+Both players need an internet connection and the same version of the game. You do not need an account, and nothing has to be set
+up on your router.
+
+1. Press **Play Online** and type a name. The other player sees it.
+2. One of you presses **Host** and passes on the code that the lobby shows. The other types the code and presses **Join**.
+3. Choose your people and press **Ready**. The host starts the match.
+
+If a connection is lost, the match stops for both and waits up to 120 seconds for that player to come back; whoever is not back
+by then has lost. If the game crashes, start it again and choose **Rejoin** on the title screen while there is time left. Leaving the match or closing
+the window gives it up.
+
+**What is sent.** Only opening Play Online connects to anything. Online play goes through Unity's online services, which bring the
+two players together and pass the messages between them. They get a player number made for your copy of the game, the name you
+typed and what you chose in the lobby, the messages of the match (encrypted on the way) and, like any service on the internet, the
+address of your connection. The other player sees your name and choices, but not that address.
 
 ## Controls
 
@@ -81,8 +105,11 @@ These are the controls the game starts with. You can change the keys under **Set
 | Move, gather, attack, help build | Right click |
 | Attack-move, hold, stop | A then click, H, S |
 | Queue an order after the others | Hold Shift |
-| Build housing, a base, the soldiers' building (with a worker) | B, T, M |
-| Train a worker (base), a soldier (soldiers' building) | P, D |
+| Build housing, a base, the soldiers' building, the heavy building (with a worker) | B, T, M, W |
+| Train a worker (base) | P |
+| Train the first soldier, the second soldier (soldiers' building) | D, E |
+| Train a heavy unit (heavy building) | R |
+| Go under the ground, or come up (Delver) | U |
 | Cancel training or a building | X |
 | Save a group, select it | Ctrl + 1 to 9, then 1 to 9 |
 | Next idle worker, all soldiers | F1, F2 |
@@ -96,7 +123,8 @@ These are the controls the game starts with. You can change the keys under **Set
 They are kept in `%USERPROFILE%\AppData\LocalLow\will285\Dry Gulch`.
 
 **Saves and replays belong to the version that made them.** A newer version of the game will not open them, so finish your
-matches before you change versions. Your settings carry over.
+matches before you change versions. Your settings carry over. A new
+match against the computer also writes over the autosave of an older version.
 
 ## Feedback
 
